@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Workshop Registration Portal</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">UniWorkshops</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#workshops">Workshops</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#registration">Registration</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner / Hero Section -->
+    <section id="home" class="hero text-center">
+        <div class="container">
+            <h1>University Workshop Portal</h1>
+            <p class="lead">
+                Learn new skills, explore technology and build your future
+                through our professional workshops.
+            </p>
+            <a href="#registration" class="btn btn-warning btn-lg mt-3">
+                Register Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Workshops Section -->
+    <section id="workshops" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Available Workshops</h2>
+            <p class="text-muted">Choose a workshop to develop your skills.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Artificial Intelligence -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card workshop-card h-100">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+                        class="card-img-top" alt="Artificial Intelligence">
+                    <div class="card-body">
+                        <h5 class="card-title">Artificial Intelligence</h5>
+                        <p><strong>Duration:</strong> 3 Days</p>
+                        <p><strong>Registration Fee:</strong> Rs. 2,000</p>
+                        <button class="btn btn-primary w-100"
+                            onclick="selectWorkshop('ai')">
+                            Register for this Workshop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Development -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card workshop-card h-100">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+                        class="card-img-top" alt="Web Development">
+                    <div class="card-body">
+                        <h5 class="card-title">Web Development</h5>
+                        <p><strong>Duration:</strong> 5 Days</p>
+                        <p><strong>Registration Fee:</strong> Rs. 3,000</p>
+                        <button class="btn btn-primary w-100"
+                            onclick="selectWorkshop('web')">
+                            Register for this Workshop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card workshop-card h-100">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800"
+                        class="card-img-top" alt="Cybersecurity">
+                    <div class="card-body">
+                        <h5 class="card-title">Cybersecurity</h5>
+                        <p><strong>Duration:</strong> 4 Days</p>
+                        <p><strong>Registration Fee:</strong> Rs. 2,500</p>
+                        <button class="btn btn-primary w-100"
+                            onclick="selectWorkshop('cyber')">
+                            Register for this Workshop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="registration" class="registration-section py-5">
+        <div class="container">
+            <div class="form-container mx-auto">
+
+                <h2 class="text-center section-title mb-4">
+                    Workshop Registration
+                </h2>
+
+                <form id="registrationForm" novalidate>
+
+                    <div class="mb-3">
+                        <label for="studentName" class="form-label">
+                            Student Name
+                        </label>
+                        <input type="text" class="form-control"
+                            id="studentName" placeholder="Enter your full name" required>
+                        <div class="invalid-feedback">
+                            Please enter your name.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="regNumber" class="form-label">
+                            Registration Number
+                        </label>
+                        <input type="text" class="form-control"
+                            id="regNumber" placeholder="Enter registration number" required>
+                        <div class="invalid-feedback">
+                            Please enter your registration number.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+                        <input type="email" class="form-control"
+                            id="email" placeholder="Enter your email" required>
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="workshop" class="form-label">
+                            Select Workshop
+                        </label>
+                        <select class="form-select" id="workshop" required>
+                            <option value="">Choose a workshop</option>
+                            <option value="ai">Artificial Intelligence</option>
+                            <option value="web">Web Development</option>
+                            <option value="cyber">Cybersecurity</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Please select a workshop.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="participants" class="form-label">
+                            Number of Participants
+                        </label>
+                        <input type="number" class="form-control"
+                            id="participants" placeholder="Enter number of participants"
+                            min="1" step="1" required>
+                        <div class="invalid-feedback">
+                            Enter a positive whole number.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="totalFee" class="form-label">
+                            Total Registration Fee
+                        </label>
+                        <input type="text" class="form-control"
+                            id="totalFee" value="Rs. 0" readonly>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-success w-50">
+                            Submit Registration
+                        </button>
+
+                        <button type="reset" class="btn btn-secondary w-50">
+                            Reset
+                        </button>
+                    </div>
+
+                </form>
+
+                <div id="confirmation" class="alert alert-success mt-4"
+                    style="display: none;" role="alert">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <h5>University Workshop Portal</h5>
+            <p class="mb-1">Contact: workshops@university.edu</p>
+            <p class="mb-1">Phone: +92 300 1234567</p>
+            <p class="mb-0">
+                &copy; 2026 University Workshop Portal. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
